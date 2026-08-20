@@ -12,9 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="hose.css" />
 </head>
 
 <body>
+  <svg class="hose-sprite" aria-hidden="true" focusable="false">
+    <symbol id="hose-arc" viewBox="0 0 120 24">
+      <path fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" pathLength="1"
+        d="M8 14C38 8 82 8 112 14" />
+    </symbol>
+    <symbol id="hose-loop" viewBox="0 0 72 72">
+      <path fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" pathLength="1"
+        d="M16 36c0-14 12-22 22-22s20 10 20 22-10 22-20 22c-8 0-14-6-16-12" />
+    </symbol>
+  </svg>
   <a class="skip" href="#contenido" data-i18n="a11y.skip">
     Saltar al contenido
   </a>
@@ -39,19 +50,23 @@
         <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
         <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn" href="mailto:franpial98@gmail.com">
+      <a class="btn hose-nudge" href="mailto:franpial98@gmail.com">
         <span data-i18n="nav.cta">Escríbeme</span>
       </a>
     </nav>
   </header>
 
   <main id="contenido">
-    <section class="scene scene-intro" aria-labelledby="intro-title">
+    <section class="scene scene-intro is-in" aria-labelledby="intro-title">
       <div class="wrap intro">
         <div class="intro-copy">
           <p class="intro-kicker" data-i18n="identity.kicker">
             IA aplicada e interfaz
           </p>
+          <svg class="hose-mark intro-hose hose-draw" viewBox="0 0 120 24" width="140" height="28" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" pathLength="1"
+              d="M8 14C38 8 82 8 112 14" />
+          </svg>
           <h1 id="intro-title" data-i18n="identity.role">
             Software Engineer
           </h1>
@@ -86,7 +101,7 @@
       </div>
     </section>
 
-    <section id="trayectoria" class="scene scene-path" aria-labelledby="trajectory-title">
+    <section id="trayectoria" class="scene scene-path" data-hose-in aria-labelledby="trajectory-title">
       <div class="wrap">
         <header class="scene-head">
           <h2 id="trajectory-title" data-i18n="trajectory.title">Trayectoria</h2>
@@ -96,7 +111,7 @@
           </p>
         </header>
 
-        <ol class="path">
+        <ol class="path hose-stagger">
           <li>
             <p class="path-year">2018-2023</p>
             <p class="path-place" data-i18n="trajectory.consultora.place">
@@ -145,7 +160,7 @@
       </div>
     </section>
 
-    <section id="trabajo" class="scene scene-work" aria-labelledby="work-title">
+    <section id="trabajo" class="scene scene-work" data-hose-in aria-labelledby="work-title">
       <div class="wrap">
         <header class="scene-head">
           <h2 id="work-title" data-i18n="work.title">Trabajo</h2>
@@ -155,7 +170,7 @@
           </p>
         </header>
 
-        <ul class="work-board">
+        <ul class="work-board hose-stagger">
           <li class="work-board__lead">
             <article>
               <header>
@@ -245,7 +260,7 @@
       </div>
     </section>
 
-    <section id="aptitudes" class="scene scene-skills" aria-labelledby="skills-title">
+    <section id="aptitudes" class="scene scene-skills" data-hose-in aria-labelledby="skills-title">
       <div class="wrap">
         <header class="scene-head">
           <h2 id="skills-title" data-i18n="skills.title">Habilidades</h2>

@@ -204,11 +204,39 @@ async function loadSkills() {
   stackView = skillsData.defaultFilter || "featured";
 }
 
+function initHoseIn() {
+  const blocks = document.querySelectorAll("[data-hose-in]");
+
+  const show = (el) => {
+    el.classList.add("is-in");
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    blocks.forEach(show);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.16, rootMargin: "0px 0px -6% 0px" },
+  );
+
+  blocks.forEach((el) => observer.observe(el));
+}
+
 async function init() {
   await Promise.all([loadCatalogs(), loadSkills()]);
   renderSkillFilters();
   applyLang(getInitialLang());
   renderSkillList();
+  initHoseIn();
 
   document.querySelectorAll("[data-set-lang]").forEach((button) => {
     button.addEventListener("click", () => {

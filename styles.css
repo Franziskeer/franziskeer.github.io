@@ -598,10 +598,12 @@ a {
 }
 
 .skill-star:nth-child(even) {
+  --hose-tilt: 7deg;
   transform: rotate(7deg);
 }
 
 .skill-star:nth-child(odd) {
+  --hose-tilt: -5deg;
   transform: rotate(-5deg);
 }
 
