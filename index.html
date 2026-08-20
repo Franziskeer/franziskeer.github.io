@@ -150,20 +150,30 @@
         <header class="scene-head">
           <h2 id="work-title" data-i18n="work.title">Trabajo</h2>
           <p data-i18n="work.lead">
-            Lo que cambió para quien lo usaba.
+            Trabajo reciente, en la versión que se puede contar. Lo que
+            importa es qué cambió para quien lo usaba.
           </p>
         </header>
 
         <ul class="work-board">
           <li class="work-board__lead">
             <article>
-              <p class="work-kicker">01</p>
-              <h3 data-i18n="work.ai.title">Soporte que pregunta, no que busca</h3>
-              <p data-i18n="work.ai.body">
-                Operaciones saltaba entre tickets, wikis y correo. Una
-                interfaz sobre su propia documentación: preguntas,
-                respuestas, y a resolver.
-              </p>
+              <header>
+                <p class="work-kicker">01</p>
+                <h3 data-i18n="work.ai.title">Soporte que pregunta, no que busca</h3>
+              </header>
+              <div>
+                <p class="work-body" data-i18n="work.ai.body">
+                  Los equipos de operaciones saltaban entre tickets, wikis y
+                  correo para encontrar una respuesta. Puse una interfaz sobre
+                  su propia documentación: preguntar, entender, seguir. No un
+                  chat genérico.
+                </p>
+                <p class="work-craft" data-i18n="work.ai.craft">
+                  Diseñé e implanté la asistencia y la interfaz que la hace
+                  usable.
+                </p>
+              </div>
             </article>
           </li>
           <li>
@@ -172,9 +182,13 @@
               <h3 data-i18n="work.vision.title">
                 La primera revisión de campo la hace el sistema
               </h3>
-              <p data-i18n="work.vision.body">
+              <p class="work-body" data-i18n="work.vision.body">
                 Si hay que aportar evidencias fotográficas, el sistema dice si
-                la captura sirve y por qué. La persona entra cuando falla.
+                la captura sirve y por qué. La persona entra cuando falla, no
+                a revisar el lote entero.
+              </p>
+              <p class="work-craft" data-i18n="work.vision.craft">
+                Visión metida en el flujo operativo, no un demo suelto.
               </p>
             </article>
           </li>
@@ -184,10 +198,13 @@
               <h3 data-i18n="work.queues.title">
                 De listado masivo a la siguiente acción
               </h3>
-              <p data-i18n="work.queues.body">
-                Operaciones dejó de decidir caso a caso sobre colas enormes.
-                La interfaz aplica reglas y propone qué hacer; la persona
-                revisa lo que no encaja.
+              <p class="work-body" data-i18n="work.queues.body">
+                Operaciones dejaba de decidir caso a caso sobre colas enormes.
+                La interfaz aplica reglas de negocio — y criterio asistido
+                cuando el caso es dudoso — y propone qué hacer después.
+              </p>
+              <p class="work-craft" data-i18n="work.queues.craft">
+                La revisión humana queda para lo que no encaja.
               </p>
             </article>
           </li>
@@ -197,19 +214,30 @@
               <h3 data-i18n="work.delivery.title">
                 Los productos internos no se inventan la vía cada vez
               </h3>
-              <p data-i18n="work.delivery.body">
-                Especificar, implementar y desplegar en cloud con el mismo
-                criterio de interfaz. El valor es la velocidad del equipo.
+              <p class="work-body" data-i18n="work.delivery.body">
+                Especificar, implementar y desplegar en cloud, con plantilla y
+                el mismo criterio de interfaz. El equipo no se inventa la vía
+                en cada producto interno.
+              </p>
+              <p class="work-craft" data-i18n="work.delivery.craft">
+                El valor es la velocidad y la consistencia, no un repositorio
+                bonito.
               </p>
             </article>
           </li>
           <li class="work-board__note">
             <article>
-              <p class="work-kicker" data-i18n="work.coffizine.kicker">TFG</p>
-              <h3 data-i18n="work.coffizine.title">Coffizine</h3>
-              <p data-i18n="work.coffizine.body">
-                Formularios web que se generan con quien los usa. El interés
-                era la interfaz.
+              <header>
+                <p class="work-kicker" data-i18n="work.coffizine.kicker">
+                  TFG · Ingeniería del Software
+                </p>
+                <h3 data-i18n="work.coffizine.title">Coffizine</h3>
+              </header>
+              <p class="work-body" data-i18n="work.coffizine.body">
+                Formularios web que se generan con quien los usa. Salía del
+                grado en la Universidad de Alicante. El interés era el mismo
+                de ahora: la interfaz como el trabajo, no como la capa de
+                encima.
               </p>
             </article>
           </li>
@@ -218,24 +246,22 @@
     </section>
 
     <section id="aptitudes" class="scene scene-skills" aria-labelledby="skills-title">
-      <div class="wrap skills">
+      <div class="wrap">
         <header class="scene-head">
           <h2 id="skills-title" data-i18n="skills.title">Habilidades</h2>
           <p data-i18n="skills.lead">
             El centro ahora es la interfaz. Debajo hay sistema.
           </p>
         </header>
-        <ul class="stamps">
-          <li>Node.js</li>
-          <li>TypeScript</li>
-          <li>Python</li>
-          <li>React</li>
-          <li>Docker</li>
-          <li>Azure</li>
-        </ul>
-        <p class="skills-also" data-i18n="skills.also">
-          También Vue, APIs y el camino hasta producción.
-        </p>
+
+        <div class="stack" data-stack>
+          <div class="stack-filter" role="group" aria-labelledby="stack-filter-label">
+            <p id="stack-filter-label" class="visually-hidden" data-i18n="skills.filter.label">
+              Filtrar tecnologías
+            </p>
+          </div>
+          <ul class="stack-list"></ul>
+        </div>
       </div>
     </section>
   </main>

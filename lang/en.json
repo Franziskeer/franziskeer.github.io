@@ -48,33 +48,48 @@
   },
   "work": {
     "title": "Work",
-    "lead": "What changed for the people who used it.",
+    "lead": "Recent work, in the version that can be told. What matters is what changed for the people who used it.",
     "ai": {
       "title": "Support that asks, instead of hunting",
-      "body": "Operations jumped between tickets, wikis, and email. An interface over their own documentation: ask, get an answer, move on."
+      "body": "Operations teams jumped between tickets, wikis, and email to find an answer. I put an interface over their own documentation: ask, understand, move on. Not a generic chatbot.",
+      "craft": "I designed and shipped both the assistance and the interface that makes it usable."
     },
     "vision": {
       "title": "The first field review is done by the system",
-      "body": "When photographic evidence is required, the system says whether the capture is good enough and why. A person steps in when it fails."
+      "body": "When photographic evidence is required, the system says whether the capture is good enough and why. A person steps in when it fails — not to review the whole batch.",
+      "craft": "Vision in the operating flow, not a demo on the side."
     },
     "queues": {
       "title": "From a massive list to the next action",
-      "body": "Operations stopped deciding case by case on huge queues. The interface applies rules and suggests what to do; people review what does not fit."
+      "body": "Operations stopped deciding case by case on huge queues. The interface applies business rules — and assisted judgment when a case is unclear — and suggests what to do next.",
+      "craft": "People review what does not fit."
     },
     "delivery": {
       "title": "Internal products do not invent the path every time",
-      "body": "Specify, implement, and ship to the cloud with the same interface standard. The value is team speed."
+      "body": "Specify, implement, and ship to the cloud, with a template and the same interface standard. The team does not invent the path for every internal product.",
+      "craft": "The value is speed and consistency, not a pretty repository."
     },
     "coffizine": {
-      "kicker": "Final project",
+      "kicker": "Final project · Software Engineering",
       "title": "Coffizine",
-      "body": "Web forms generated with the people who use them. The point was the interface."
+      "body": "Web forms generated with the people who use them. It came out of the degree at the University of Alicante. The interest was the same as now: the interface as the work, not a layer on top."
     }
   },
   "skills": {
     "title": "Skills",
     "lead": "The focus now is the interface. Underneath, there is still a system.",
-    "also": "Also Vue, APIs, and the path to production."
+    "level": "{level} of {max}",
+    "filter": {
+      "label": "Filter technologies",
+      "featured": "Featured"
+    },
+    "groups": {
+      "interface": "UI/UX",
+      "system": "System",
+      "cloud": "Cloud",
+      "data": "Data",
+      "ai": "AI"
+    }
   },
   "contact": {
     "title": "Contact",

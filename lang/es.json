@@ -48,33 +48,48 @@
   },
   "work": {
     "title": "Trabajo",
-    "lead": "Lo que cambió para quien lo usaba.",
+    "lead": "Trabajo reciente, en la versión que se puede contar. Lo que importa es qué cambió para quien lo usaba.",
     "ai": {
       "title": "Soporte que pregunta, no que busca",
-      "body": "Operaciones saltaba entre tickets, wikis y correo. Una interfaz sobre su propia documentación: preguntas, respuestas, y a resolver."
+      "body": "Los equipos de operaciones saltaban entre tickets, wikis y correo para encontrar una respuesta. Puse una interfaz sobre su propia documentación: preguntar, entender, seguir. No un chat genérico.",
+      "craft": "Diseñé e implanté la asistencia y la interfaz que la hace usable."
     },
     "vision": {
       "title": "La primera revisión de campo la hace el sistema",
-      "body": "Si hay que aportar evidencias fotográficas, el sistema dice si la captura sirve y por qué. La persona entra cuando falla."
+      "body": "Si hay que aportar evidencias fotográficas, el sistema dice si la captura sirve y por qué. La persona entra cuando falla, no a revisar el lote entero.",
+      "craft": "Visión metida en el flujo operativo, no un demo suelto."
     },
     "queues": {
       "title": "De listado masivo a la siguiente acción",
-      "body": "Operaciones dejó de decidir caso a caso sobre colas enormes. La interfaz aplica reglas y propone qué hacer; la persona revisa lo que no encaja."
+      "body": "Operaciones dejaba de decidir caso a caso sobre colas enormes. La interfaz aplica reglas de negocio — y criterio asistido cuando el caso es dudoso — y propone qué hacer después.",
+      "craft": "La revisión humana queda para lo que no encaja."
     },
     "delivery": {
       "title": "Los productos internos no se inventan la vía cada vez",
-      "body": "Especificar, implementar y desplegar en cloud con el mismo criterio de interfaz. El valor es la velocidad del equipo."
+      "body": "Especificar, implementar y desplegar en cloud, con plantilla y el mismo criterio de interfaz. El equipo no se inventa la vía en cada producto interno.",
+      "craft": "El valor es la velocidad y la consistencia, no un repositorio bonito."
     },
     "coffizine": {
-      "kicker": "TFG",
+      "kicker": "TFG · Ingeniería del Software",
       "title": "Coffizine",
-      "body": "Formularios web que se generan con quien los usa. El interés era la interfaz."
+      "body": "Formularios web que se generan con quien los usa. Salía del grado en la Universidad de Alicante. El interés era el mismo de ahora: la interfaz como el trabajo, no como la capa de encima."
     }
   },
   "skills": {
     "title": "Habilidades",
     "lead": "El centro ahora es la interfaz. Debajo hay sistema.",
-    "also": "También Vue, APIs y el camino hasta producción."
+    "level": "{level} de {max}",
+    "filter": {
+      "label": "Filtrar tecnologías",
+      "featured": "Destacadas"
+    },
+    "groups": {
+      "interface": "UI/UX",
+      "system": "Sistema",
+      "cloud": "Cloud",
+      "data": "Datos",
+      "ai": "IA"
+    }
   },
   "contact": {
     "title": "Contacto",

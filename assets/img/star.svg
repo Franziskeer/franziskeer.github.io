@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Original mark for this site: chubby 5-point star, thick ink, rounded joins, cel shine. -->
+  <path
+    d="M16 4.7 L20.2 11.02 L27.51 13.06 L22.8 19.01 L23.11 26.59 L16 23.95 L8.89 26.59 L9.2 19.01 L4.49 13.06 L11.8 11.02 Z"
+    fill="#d96c2c"
+    stroke="#131927"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <ellipse
+    cx="12.4"
+    cy="13.2"
+    rx="3.1"
+    ry="2.15"
+    transform="rotate(-28 12.4 13.2)"
+    fill="#fdf6ef"
+  />
+</svg>
