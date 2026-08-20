@@ -1,0 +1,241 @@
+/* Estudio de tinta — la tinta llega una vez; el fotograma se queda.
+   Intro, unroll de h2, cascada al entrar, hover en trayectoria / estrellas / CTA.
+   Corte ES/EN: body.lang-cut
+*/
+
+:root {
+  --hose-ease: cubic-bezier(0.33, 1.15, 0.4, 1);
+}
+
+@keyframes hose-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portrait-arrive {
+  from {
+    opacity: 0;
+    transform: rotate(-1.5deg) translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-1.5deg) translateY(0);
+  }
+}
+
+@keyframes ene-body {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ene-tilde {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  72% {
+    stroke-dashoffset: -0.06;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hose-unroll {
+  from {
+    transform: scaleX(0);
+  }
+
+  78% {
+    transform: scaleX(1.05);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hose-stagger > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.hose-stagger > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.hose-stagger > :nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.hose-stagger > :nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.hose-stagger > :nth-child(5) {
+  animation-delay: 0.33s;
+}
+
+.hose-stagger > :nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+.hose-stagger > :nth-child(7) {
+  animation-delay: 0.47s;
+}
+
+.hose-stagger > :nth-child(8) {
+  animation-delay: 0.54s;
+}
+
+/* Intro — title card */
+
+.intro-ene__tilde {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.scene-intro.is-in .intro-ene__body {
+  animation: ene-body 0.7s var(--hose-ease) both;
+}
+
+.scene-intro.is-in .intro-ene__tilde {
+  animation: ene-tilde 0.42s ease 0.55s both;
+}
+
+.scene-intro.is-in .intro-kicker {
+  animation: hose-arrive 0.55s var(--hose-ease) both;
+}
+
+.scene-intro.is-in .intro h1 {
+  animation: hose-arrive 0.65s var(--hose-ease) 0.08s both;
+}
+
+.scene-intro.is-in .intro-lead,
+.scene-intro.is-in .intro-place {
+  animation: hose-arrive 0.65s var(--hose-ease) 0.16s both;
+}
+
+.scene-intro.is-in .portrait {
+  animation: portrait-arrive 0.75s var(--hose-ease) 0.1s both;
+}
+
+/* Scenes — ink arrives, then holds */
+
+.scene-head h2::after {
+  transform-origin: left center;
+}
+
+[data-hose-in] .scene-head h2::after {
+  animation: hose-unroll 0.7s var(--hose-ease) both;
+  animation-play-state: paused;
+}
+
+[data-hose-in].is-in .scene-head h2::after {
+  animation-play-state: running;
+}
+
+.path.hose-stagger > li,
+.work-board.hose-stagger > li {
+  opacity: 0;
+}
+
+[data-hose-in].is-in .path.hose-stagger > li,
+[data-hose-in].is-in .work-board.hose-stagger > li {
+  animation: hose-arrive 0.65s var(--hose-ease) both;
+}
+
+/* Hover — stretch, not squash */
+
+.path li {
+  transform-origin: center center;
+  transition: transform 0.28s var(--hose-ease);
+}
+
+.path li:hover {
+  z-index: 2;
+  transform: scaleX(1.035);
+}
+
+.skill-star {
+  transform-origin: 50% 50%;
+  transition: transform 0.28s var(--hose-ease);
+}
+
+.stack-list li:hover .skill-star:nth-child(even) {
+  transform: rotate(7deg) scaleX(1.12);
+}
+
+.stack-list li:hover .skill-star:nth-child(odd) {
+  transform: rotate(-5deg) scaleX(1.12);
+}
+
+.btn {
+  transform-origin: center center;
+  transition:
+    transform 0.28s var(--hose-ease),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: scaleX(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-intro.is-in .intro-ene__body,
+  .scene-intro.is-in .intro-ene__tilde,
+  .scene-intro.is-in .intro-kicker,
+  .scene-intro.is-in .intro h1,
+  .scene-intro.is-in .intro-lead,
+  .scene-intro.is-in .intro-place,
+  .scene-intro.is-in .portrait,
+  .scene-head h2::after,
+  [data-hose-in] .path.hose-stagger > li,
+  [data-hose-in] .work-board.hose-stagger > li {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .scene-intro.is-in .portrait,
+  .portrait {
+    transform: rotate(-1.5deg);
+  }
+
+  .path li:hover,
+  .stack-list li:hover .skill-star:nth-child(even),
+  .stack-list li:hover .skill-star:nth-child(odd),
+  .btn:hover,
+  .btn:focus-visible {
+    transform: none;
+  }
+
+  .stack-list li:hover .skill-star:nth-child(even) {
+    transform: rotate(7deg);
+  }
+
+  .stack-list li:hover .skill-star:nth-child(odd) {
+    transform: rotate(-5deg);
+  }
+
+  body.lang-cut::after {
+    display: none;
+  }
+}

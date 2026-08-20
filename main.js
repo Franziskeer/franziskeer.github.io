@@ -30,7 +30,14 @@ function getInitialLang() {
   return "es";
 }
 
-function applyLang(lang) {
+let currentLang = null;
+let langCutGen = 0;
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function paintLang(lang) {
   const dict = catalogs[lang];
   if (!dict) {
     return;
@@ -64,9 +71,36 @@ function applyLang(lang) {
     /* ignore */
   }
 
-  const url = new URL(window.location.href);
-  url.searchParams.set("lang", lang);
-  window.history.replaceState({}, "", url);
+  currentLang = lang;
+}
+
+function applyLang(lang, { cut = false } = {}) {
+  if (lang === currentLang) {
+    return Promise.resolve();
+  }
+
+  const shouldCut = cut && currentLang !== null && !prefersReducedMotion();
+  if (!shouldCut) {
+    paintLang(lang);
+    return Promise.resolve();
+  }
+
+  const gen = ++langCutGen;
+  document.body.classList.add("lang-cut");
+  return new Promise((resolve) => {
+    window.setTimeout(() => {
+      if (gen !== langCutGen) {
+        return;
+      }
+      paintLang(lang);
+    }, 100);
+    window.setTimeout(() => {
+      if (gen === langCutGen) {
+        document.body.classList.remove("lang-cut");
+      }
+      resolve();
+    }, 200);
+  });
 }
 
 async function loadCatalogs() {
@@ -204,16 +238,45 @@ async function loadSkills() {
   stackView = skillsData.defaultFilter || "featured";
 }
 
+function initHoseIn() {
+  const blocks = document.querySelectorAll("[data-hose-in]");
+
+  const show = (el) => {
+    el.classList.add("is-in");
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    blocks.forEach(show);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          show(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.16, rootMargin: "0px 0px -6% 0px" },
+  );
+
+  blocks.forEach((el) => observer.observe(el));
+}
+
 async function init() {
   await Promise.all([loadCatalogs(), loadSkills()]);
   renderSkillFilters();
   applyLang(getInitialLang());
   renderSkillList();
+  initHoseIn();
 
   document.querySelectorAll("[data-set-lang]").forEach((button) => {
     button.addEventListener("click", () => {
-      applyLang(button.getAttribute("data-set-lang"));
-      renderSkillList();
+      applyLang(button.getAttribute("data-set-lang"), { cut: true }).then(() => {
+        renderSkillList();
+      });
     });
   });
 }
