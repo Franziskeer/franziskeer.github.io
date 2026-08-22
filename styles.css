@@ -13,14 +13,26 @@
 :root {
   --paper: #f9ebdb;
   --paper-light: #fdf6ef;
+  --paper-deep: #f1dcc4;
   --ink: #131927;
+  --ink-deep: #0c111d;
   --orange: #d96c2c;
+  --orange-deep: #c1571b;
   --line: 3px;
   --hose: 40px;
   --wrap: min(1120px, calc(100% - 48px));
   --header-offset: 6rem;
+  --scene-pad: clamp(72px, 9vw, 124px);
   --font-display: "Brasika Display", Georgia, "Times New Roman", serif;
   --font-body: "Sora", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --step: 80ms;
+  --edge-paper: 6px 7px 0 rgb(19 25 39 / 10%);
+  --edge-paper-lift: 10px 13px 0 rgb(19 25 39 / 16%);
+  --edge-dark: 6px 7px 0 rgb(0 0 0 / 42%);
+  --edge-dark-lift: 10px 13px 0 rgb(0 0 0 / 52%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
 *,
@@ -44,6 +56,19 @@ body {
   line-height: 1.5;
 }
 
+/* Grano de papel: presente, nunca protagonista */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -54,9 +79,15 @@ a {
   text-decoration: none;
 }
 
+::selection {
+  background: var(--orange);
+  color: var(--paper-light);
+}
+
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 3px solid var(--orange);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
 .visually-hidden {
@@ -86,8 +117,15 @@ a {
 }
 
 .wrap {
+  position: relative;
+  z-index: 1;
   width: var(--wrap);
   margin-inline: auto;
+}
+
+.scene {
+  position: relative;
+  overflow: clip;
 }
 
 .site-header {
@@ -102,6 +140,19 @@ a {
   padding: 16px 24px;
   background: var(--paper);
   border-bottom: var(--line) solid var(--ink);
+  transition:
+    padding 320ms var(--ease),
+    background-color 320ms var(--ease),
+    box-shadow 320ms var(--ease);
+}
+
+/* Al despegarse del inicio la barra se compacta y deja ver el papel por debajo */
+.site-header.is-stuck {
+  padding-block: 9px;
+  background: rgb(249 235 219 / 86%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 34px -30px rgb(19 25 39 / 70%);
 }
 
 .logo {
@@ -114,6 +165,12 @@ a {
   width: 56px;
   height: 66px;
   flex-shrink: 0;
+  transition: width 320ms var(--ease), height 320ms var(--ease);
+}
+
+.site-header.is-stuck .logo-mark {
+  width: 44px;
+  height: 52px;
 }
 
 .logo-mark img {
@@ -137,13 +194,35 @@ a {
 }
 
 .nav > a:not(.btn) {
+  position: relative;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  transition: color 220ms var(--ease);
 }
 
-.nav > a:not(.btn):hover {
+.nav > a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: var(--line);
+  background: var(--orange);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease);
+}
+
+.nav > a:not(.btn):hover,
+.nav > a[aria-current="true"] {
   color: var(--orange);
+}
+
+.nav > a:not(.btn):hover::after,
+.nav > a[aria-current="true"]::after {
+  transform: scaleX(1);
 }
 
 .lang {
@@ -166,6 +245,11 @@ a {
   font-weight: 400;
   line-height: 20px;
   cursor: pointer;
+  transition: color 200ms var(--ease);
+}
+
+.lang button:hover {
+  color: var(--orange);
 }
 
 .lang button[aria-pressed="true"] {
@@ -186,15 +270,27 @@ a {
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
+  box-shadow: 4px 5px 0 rgb(19 25 39 / 18%);
+  transition:
+    background-color 240ms var(--ease),
+    box-shadow 240ms var(--ease),
+    transform 240ms var(--ease);
 }
 
 .btn:hover {
   background: var(--ink);
+  box-shadow: 7px 9px 0 rgb(19 25 39 / 26%);
+  transform: translate(-2px, -3px);
+}
+
+.btn:active {
+  box-shadow: 2px 2px 0 rgb(19 25 39 / 22%);
+  transform: translate(1px, 2px);
 }
 
 .scene-head {
   max-width: 40rem;
-  margin-bottom: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
 .scene-head h2 {
@@ -204,14 +300,18 @@ a {
   font-size: clamp(40px, 7vw, 72px);
   font-weight: 400;
   line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .scene-head p {
   margin: 0;
   font-size: 18px;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
+/* Cápsula que se desenrolla al entrar en escena */
 .scene-head h2::after {
   content: "";
   display: block;
@@ -221,15 +321,74 @@ a {
   background: var(--orange);
   border: var(--line) solid var(--ink);
   border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--ease) 160ms;
+}
+
+.scene-head h2.is-in::after {
+  transform: scaleX(1);
+}
+
+/* Entrada de tinta: llega una vez */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--step));
+}
+
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* El contenido parpadea al cambiar de idioma, sin cortar la página entera */
+main {
+  transition: opacity 200ms var(--ease);
+}
+
+main.is-swapping {
+  opacity: 0.15;
 }
 
 /* Intro - title card */
 
 .scene-intro {
-  padding: 48px 0 64px;
+  padding: clamp(48px, 6vw, 88px) 0 var(--scene-pad);
   background:
-    radial-gradient(ellipse at 80% 20%, rgb(217 108 44 / 18%), transparent 46%),
-    var(--paper);
+    radial-gradient(
+      110% 80% at 86% 6%,
+      rgb(217 108 44 / 22%),
+      transparent 58%
+    ),
+    radial-gradient(
+      80% 60% at 4% 0%,
+      var(--paper-light),
+      transparent 62%
+    ),
+    linear-gradient(180deg, var(--paper) 38%, var(--paper-deep) 100%);
+}
+
+/* Halo cálido detrás del retrato: luz, no forma */
+.scene-intro::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: -6vw;
+  width: min(46vw, 560px);
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgb(217 108 44 / 30%),
+    transparent 62%
+  );
 }
 
 .intro {
@@ -253,6 +412,8 @@ a {
   font-size: clamp(48px, 8vw, 92px);
   font-weight: 400;
   line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .intro-lead {
@@ -260,6 +421,7 @@ a {
   max-width: 36rem;
   font-size: 20px;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .intro-place {
@@ -272,6 +434,13 @@ a {
   position: relative;
   width: min(352px, 100%);
   aspect-ratio: 352 / 507;
+  rotate: -1.5deg;
+  transition: rotate 420ms var(--ease), translate 420ms var(--ease);
+}
+
+.portrait:hover {
+  rotate: -0.5deg;
+  translate: 0 -6px;
 }
 
 .portrait-fill {
@@ -281,8 +450,13 @@ a {
   z-index: 0;
   width: 100%;
   height: 24rem;
-  background: var(--orange);
+  background: linear-gradient(
+    180deg,
+    var(--orange) 0%,
+    var(--orange-deep) 100%
+  );
   border-radius: 24px;
+  box-shadow: var(--edge-paper);
 }
 
 .portrait-photo {
@@ -302,6 +476,11 @@ a {
   width: 100%;
   height: 100%;
   max-width: none;
+  transition: scale 520ms var(--ease);
+}
+
+.portrait:hover .portrait-photo img {
+  scale: 1.03;
 }
 
 .portrait-panel {
@@ -336,7 +515,12 @@ a {
   overflow-wrap: anywhere;
 }
 
+.portrait-row a {
+  transition: color 200ms var(--ease);
+}
+
 .portrait-row a:hover {
+  color: var(--orange);
   text-decoration: underline;
 }
 
@@ -348,8 +532,19 @@ a {
 /* Path - ink reel */
 
 .scene-path {
-  padding: 72px 0 88px;
-  background: var(--ink);
+  padding: var(--scene-pad) 0;
+  background:
+    radial-gradient(
+      70% 55% at 50% -8%,
+      rgb(217 108 44 / 16%),
+      transparent 68%
+    ),
+    radial-gradient(
+      55% 45% at 100% 104%,
+      rgb(217 108 44 / 10%),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--ink) 0%, var(--ink-deep) 100%);
   color: var(--paper-light);
 }
 
@@ -374,6 +569,10 @@ a {
   border: var(--line) solid var(--paper-light);
   border-radius: var(--hose);
   background: var(--ink);
+  box-shadow: var(--edge-dark);
+  transition:
+    transform 340ms var(--ease),
+    box-shadow 340ms var(--ease);
 }
 
 .path li + li {
@@ -382,9 +581,19 @@ a {
 
 .path li:nth-child(2) {
   z-index: 1;
-  background: var(--orange);
+  background: linear-gradient(
+    165deg,
+    var(--orange) 0%,
+    var(--orange-deep) 100%
+  );
   border-color: var(--ink);
   color: var(--ink);
+}
+
+.path li:hover {
+  z-index: 2;
+  transform: translate(-2px, -8px);
+  box-shadow: var(--edge-dark-lift);
 }
 
 .path-year {
@@ -400,6 +609,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  opacity: 0.75;
 }
 
 .path h3 {
@@ -413,13 +623,25 @@ a {
   margin: 0;
   font-size: 15px;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 /* Work - cels on paper */
 
 .scene-work {
-  padding: 72px 0 88px;
-  background: var(--paper-light);
+  padding: var(--scene-pad) 0;
+  background:
+    radial-gradient(
+      65% 50% at 100% 0%,
+      rgb(217 108 44 / 12%),
+      transparent 62%
+    ),
+    radial-gradient(
+      55% 55% at 0% 100%,
+      var(--paper-deep),
+      transparent 66%
+    ),
+    var(--paper-light);
 }
 
 .work-board {
@@ -441,6 +663,15 @@ a {
   border: var(--line) solid var(--ink);
   border-radius: var(--hose);
   background: var(--paper);
+  box-shadow: var(--edge-paper);
+  transition:
+    transform 340ms var(--ease),
+    box-shadow 340ms var(--ease);
+}
+
+.work-board article:hover {
+  transform: translate(-2px, -6px);
+  box-shadow: var(--edge-paper-lift);
 }
 
 .work-board__lead article {
@@ -449,7 +680,9 @@ a {
   gap: 28px 48px;
   align-items: end;
   padding: 36px 40px 40px;
-  background: var(--paper);
+  background:
+    linear-gradient(160deg, rgb(217 108 44 / 14%), transparent 48%),
+    var(--paper);
 }
 
 .work-board__note {
@@ -463,6 +696,13 @@ a {
   align-items: end;
   background: transparent;
   border-style: dashed;
+  box-shadow: none;
+}
+
+.work-board__note article:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--orange);
 }
 
 .work-board__note h3 {
@@ -484,6 +724,8 @@ a {
   font-size: clamp(26px, 4vw, 40px);
   font-weight: 400;
   line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .work-board__lead h3 {
@@ -497,6 +739,7 @@ a {
   max-width: 40rem;
   font-size: 16px;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .work-craft {
@@ -511,9 +754,32 @@ a {
 /* Skills - printed sheet */
 
 .scene-skills {
-  padding: 72px 0 88px;
-  background: var(--orange);
+  padding: var(--scene-pad) 0;
+  background:
+    radial-gradient(
+      75% 65% at 12% -6%,
+      rgb(253 246 239 / 30%),
+      transparent 60%
+    ),
+    linear-gradient(155deg, var(--orange) 0%, var(--orange-deep) 100%);
   color: var(--ink);
+}
+
+/* Trama de puntos: cobertura de tinta, se apaga hacia abajo */
+.scene-skills::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgb(19 25 39 / 40%) 1.1px,
+    transparent 1.2px
+  );
+  background-size: 15px 15px;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
 }
 
 .scene-skills .scene-head h2::after {
@@ -532,6 +798,7 @@ a {
   border: var(--line) solid var(--ink);
   border-radius: 999px;
   background: var(--paper-light);
+  box-shadow: var(--edge-paper);
 }
 
 .stack-filter button {
@@ -547,6 +814,13 @@ a {
   font-weight: 400;
   line-height: 1.2;
   cursor: pointer;
+  transition:
+    background-color 220ms var(--ease),
+    color 220ms var(--ease);
+}
+
+.stack-filter button:hover {
+  background: rgb(19 25 39 / 10%);
 }
 
 .stack-filter button[aria-pressed="true"] {
@@ -574,6 +848,24 @@ a {
   border: var(--line) solid var(--ink);
   border-radius: var(--hose);
   background: var(--paper-light);
+  box-shadow: var(--edge-paper);
+  animation: cel-in 460ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+  transition:
+    transform 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+
+.stack-list li:hover {
+  transform: translate(-2px, -4px);
+  box-shadow: var(--edge-paper-lift);
+}
+
+@keyframes cel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 .skill-name {
@@ -592,17 +884,30 @@ a {
 }
 
 .skill-star {
+  --rot: -5deg;
   width: clamp(2rem, 3.4vw, 2.5rem);
   height: clamp(2rem, 3.4vw, 2.5rem);
   overflow: visible;
+  transform: rotate(var(--rot));
+  animation: star-pop 420ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms + var(--s, 0) * 55ms + 140ms);
+  transition: transform 260ms var(--ease);
+  transition-delay: calc(var(--s, 0) * 45ms);
 }
 
 .skill-star:nth-child(even) {
-  transform: rotate(7deg);
+  --rot: 7deg;
 }
 
-.skill-star:nth-child(odd) {
-  transform: rotate(-5deg);
+@keyframes star-pop {
+  from {
+    opacity: 0;
+    transform: rotate(var(--rot)) scale(0.5);
+  }
+}
+
+.stack-list li:hover .skill-star.is-on {
+  transform: rotate(calc(var(--rot) * -1.4)) scale(1.14);
 }
 
 .skill-star__body {
@@ -627,6 +932,7 @@ a {
 }
 
 .site-footer {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -640,6 +946,10 @@ a {
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer a {
+  transition: color 200ms var(--ease);
 }
 
 .site-footer a:hover {
@@ -688,6 +998,8 @@ a {
 @media (max-width: 640px) {
   :root {
     --header-offset: 12rem;
+    --edge-paper: 4px 5px 0 rgb(19 25 39 / 10%);
+    --edge-dark: 4px 5px 0 rgb(0 0 0 / 42%);
   }
 
   .site-header {
@@ -696,6 +1008,10 @@ a {
 
   .logo-name {
     font-size: 22px;
+  }
+
+  .scene-intro::before {
+    opacity: 0.5;
   }
 
   .intro h1 {
@@ -722,8 +1038,36 @@ a {
   }
 }
 
+@media (hover: none) {
+  .work-board article:hover,
+  .path li:hover,
+  .stack-list li:hover,
+  .portrait:hover {
+    transform: none;
+    translate: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .scene-head h2::after {
+    transform: none;
   }
 }
