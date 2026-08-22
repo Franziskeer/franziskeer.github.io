@@ -1,0 +1,227 @@
+/* Armazón de página: contenedor, escenas y el marco fijo de cabecera y pie. */
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: var(--wrap);
+  margin-inline: auto;
+}
+
+.scene {
+  position: relative;
+  overflow: clip;
+}
+
+.site-header {
+  --dur-chrome: 320ms;
+
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 8px 18px;
+  background: var(--paper);
+  border-bottom: var(--line) solid var(--ink);
+  transition:
+    background-color var(--dur-chrome) var(--ease),
+    box-shadow var(--dur-chrome) var(--ease);
+}
+
+/* Al despegarse del inicio la barra se vuelve vidrio, pero no cambia de alto */
+.site-header.is-stuck {
+  background: rgb(var(--paper-rgb) / 86%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 34px -30px rgb(var(--ink-rgb) / 70%);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 56px;
+  height: 67px;
+  flex-shrink: 0;
+}
+
+/*
+ * Ralentí de rubber hose: se agacha para tomar impulso, salta, aterriza con
+ * peso y se asienta. Después se está quieto un buen rato. Lo que se aplasta
+ * a lo alto se ensancha a lo ancho, y al revés: conservar el volumen es lo
+ * que hace que parezca goma y no una imagen escalada.
+ *
+ * El salto sube como mucho 11 px y el relleno de la barra son 12, así que
+ * nunca se sale por arriba. Si cambias el tamaño del logo, revísalo.
+ */
+.logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: hose-idle 9s var(--ease) 2.5s infinite;
+}
+
+@keyframes hose-idle {
+  0% {
+    scale: 1 1;
+    translate: 0;
+    rotate: 0deg;
+    animation-timing-function: ease-in;
+  }
+
+  3% {
+    scale: 1.06 0.92;
+    translate: 0;
+    rotate: 0deg;
+    animation-timing-function: var(--ease-out);
+  }
+
+  7% {
+    scale: 0.95 1.07;
+    translate: 0 -7%;
+    rotate: -2.5deg;
+    animation-timing-function: ease-in;
+  }
+
+  10% {
+    scale: 1.07 0.93;
+    translate: 0;
+    rotate: 1.5deg;
+    animation-timing-function: var(--ease-out);
+  }
+
+  13% {
+    scale: 0.98 1.03;
+    translate: 0 -2%;
+    rotate: -0.5deg;
+    animation-timing-function: var(--ease-out);
+  }
+
+  16% {
+    scale: 1.01 0.99;
+    translate: 0;
+    rotate: 0deg;
+  }
+
+  19%,
+  100% {
+    scale: 1 1;
+    translate: 0;
+    rotate: 0deg;
+  }
+}
+
+.logo-name {
+  font-family: var(--font-display);
+  font-size: var(--display-xs);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.nav > a:not(.btn) {
+  position: relative;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color var(--dur-nav) var(--ease);
+}
+
+.nav > a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: var(--line);
+  background: var(--orange);
+  border-radius: var(--radius-pill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-hover) var(--ease);
+}
+
+.nav > a:not(.btn):hover,
+.nav > a[aria-current="true"] {
+  color: var(--orange);
+}
+
+.nav > a:not(.btn):hover::after,
+.nav > a[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+.lang {
+  display: flex;
+  gap: 6px;
+  padding: 4px 10px;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--paper-light);
+}
+
+.lang button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color var(--dur-tint) var(--ease);
+}
+
+.lang button:hover {
+  color: var(--orange);
+}
+
+.lang button[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.site-footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: var(--wrap);
+  margin-inline: auto;
+  padding: 28px 0 40px;
+  font-size: var(--text-sm);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  transition: color var(--dur-tint) var(--ease);
+}
+
+.site-footer a:hover {
+  color: var(--orange);
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding-inline: 16px;
+  }
+}

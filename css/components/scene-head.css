@@ -1,0 +1,55 @@
+/*
+ * Titular de escena. La cápsula se desenrolla al entrar en cuadro y toma el
+ * color de la escena a través de --rule-fill y --rule-line.
+ */
+
+.scene-head {
+  max-width: 40rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.scene-head h2 {
+  margin: 0;
+  padding-bottom: 32px;
+  font-family: var(--font-display);
+  font-size: var(--display-lg);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.scene-head p {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.scene-head h2::after {
+  content: "";
+  display: block;
+  width: 88px;
+  height: 10px;
+  margin-top: 18px;
+  background: var(--rule-fill, var(--orange));
+  border: var(--line) solid var(--rule-line, var(--ink));
+  border-radius: var(--radius-pill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-enter) var(--ease) 160ms;
+}
+
+.scene-head h2.is-in::after {
+  transform: scaleX(1);
+}
+
+/*
+ * Sin animación la cápsula ya nace desplegada. Va aquí, y no en motion.css,
+ * para que .is-in siga ganando por especificidad como en el resto de casos.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .scene-head h2::after {
+    transform: none;
+  }
+}

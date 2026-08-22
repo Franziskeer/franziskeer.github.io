@@ -1,0 +1,89 @@
+/* Elementos desnudos y utilidades de accesibilidad. Sin componentes. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+ * La raíz es el mando del cuerpo de letra: todo lo demás va en rem y cuelga
+ * de aquí. El tope se expresa en rem y no en px para no pisar el tamaño que
+ * el visitante haya fijado en su navegador; el tramo en vw lo estrecha en
+ * pantallas pequeñas sin necesidad de un @media por elemento.
+ */
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+/* Grano de papel: presente, nunca protagonista */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--paper-light);
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 20;
+  padding: 0.35rem 0.6rem;
+  background: var(--paper-light);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
