@@ -1,0 +1,172 @@
+/*
+ * Paletas personalizadas — añade aquí tus colores.
+ *
+ * 1. Copia un bloque de ejemplo y cambia el nombre de tu paleta
+ * 2. Registra la paleta en palettes.ts
+ * 3. Usa bg-{nombre}-{tono} en tus componentes
+ */
+
+:root {
+  /* primary — naranja */
+  --primary-50: #fdf6ef;
+  --primary-100: #f9ebdb;
+  --primary-200: #f3d4b5;
+  --primary-300: #ebb686;
+  --primary-400: #e18f56;
+  --primary-500: #d96c2c;
+  --primary-600: #cc5b2a;
+  --primary-700: #aa4624;
+  --primary-800: #883924;
+  --primary-900: #6e3120;
+
+  /* accent — teal */
+  --accent-50: #f0fbfb;
+  --accent-100: #d9f3f4;
+  --accent-200: #b7e8ea;
+  --accent-300: #85d6db;
+  --accent-400: #4cbbc4;
+  --accent-500: #30a0aa;
+  --accent-600: #2b828f;
+  --accent-700: #296975;
+  --accent-800: #295761;
+  --accent-900: #274c56;
+
+  /* gray — neutros */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7ea;
+  --gray-300: #d2d5db;
+  --gray-400: #9ea2ae;
+  --gray-500: #6d717f;
+  --gray-600: #4d5461;
+  --gray-700: #394050;
+  --gray-800: #212936;
+  --gray-900: #131927;
+
+  /* success */
+  --success-50: #f3faf8;
+  --success-100: #d8efe8;
+  --success-200: #b1ded1;
+  --success-300: #82c6b5;
+  --success-400: #58a998;
+  --success-500: #3e8e7e;
+  --success-600: #307165;
+  --success-700: #295c53;
+  --success-800: #254a44;
+  --success-900: #223f3a;
+
+  /* error */
+  --error-50: #fdecec;
+  --error-100: #fac5c3;
+  --error-200: #f7a9a7;
+  --error-300: #f4827e;
+  --error-400: #f16965;
+  --error-500: #ee443f;
+  --error-600: #d93e39;
+  --error-700: #a9302d;
+  --error-800: #832523;
+  --error-900: #641d1a;
+
+  /* warning */
+  --warning-50: #fdf7ed;
+  --warning-100: #f8e8cd;
+  --warning-200: #f1cf96;
+  --warning-300: #e7a84e;
+  --warning-400: #e4973b;
+  --warning-500: #dc7724;
+  --warning-600: #c3581c;
+  --warning-700: #a23d1b;
+  --warning-800: #84311c;
+  --warning-900: #6d291a;
+
+  /* info */
+  --info-50: #e6f4ff;
+  --info-100: #b0deff;
+  --info-200: #8aceff;
+  --info-300: #54b8ff;
+  --info-400: #33aaff;
+  --info-500: #0095ff;
+  --info-600: #0088e8;
+  --info-700: #006ab5;
+  --info-800: #00528c;
+  --info-900: #003f6b;
+}
+
+@theme inline {
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+
+  --color-gray-50: var(--gray-50);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-200: var(--success-200);
+  --color-success-300: var(--success-300);
+  --color-success-400: var(--success-400);
+  --color-success-500: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+  --color-success-800: var(--success-800);
+  --color-success-900: var(--success-900);
+
+  --color-error-50: var(--error-50);
+  --color-error-100: var(--error-100);
+  --color-error-200: var(--error-200);
+  --color-error-300: var(--error-300);
+  --color-error-400: var(--error-400);
+  --color-error-500: var(--error-500);
+  --color-error-600: var(--error-600);
+  --color-error-700: var(--error-700);
+  --color-error-800: var(--error-800);
+  --color-error-900: var(--error-900);
+
+  --color-warning-50: var(--warning-50);
+  --color-warning-100: var(--warning-100);
+  --color-warning-200: var(--warning-200);
+  --color-warning-300: var(--warning-300);
+  --color-warning-400: var(--warning-400);
+  --color-warning-500: var(--warning-500);
+  --color-warning-600: var(--warning-600);
+  --color-warning-700: var(--warning-700);
+  --color-warning-800: var(--warning-800);
+  --color-warning-900: var(--warning-900);
+
+  --color-info-50: var(--info-50);
+  --color-info-100: var(--info-100);
+  --color-info-200: var(--info-200);
+  --color-info-300: var(--info-300);
+  --color-info-400: var(--info-400);
+  --color-info-500: var(--info-500);
+  --color-info-600: var(--info-600);
+  --color-info-700: var(--info-700);
+  --color-info-800: var(--info-800);
+  --color-info-900: var(--info-900);
+}
