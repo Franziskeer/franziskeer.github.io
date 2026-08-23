@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "./design-system/palettes.css";
+@import "./design-system/tokens.css";
+@import "./design-system/components.css";
 
 @font-face {
   font-family: "Brasika";
@@ -12,136 +14,15 @@
   font-display: swap;
 }
 
-/* ─── Design tokens ─── */
-:root {
-  /* Colors — light */
-  --background: var(--primary-50);
-  --foreground: var(--gray-900);
-  --muted: var(--gray-500);
-  --border: var(--gray-200);
-  --surface: var(--primary-100);
-
-  --primary: var(--primary-500);
-  --primary-foreground: #ffffff;
-  --accent: var(--accent-500);
-  --accent-foreground: #ffffff;
-
-  --inverse: var(--gray-900);
-  --inverse-foreground: var(--primary-50);
-
-  --success: var(--success-500);
-  --error: var(--error-500);
-  --warning: var(--warning-500);
-  --info: var(--info-500);
-
-  /* Typography — families */
-  --font-family-sans: "Sora", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-family-heading: "Brasika", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-family-mono: ui-monospace, Consolas, monospace;
-
-  /* Typography — scale */
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1.125rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 1.875rem;
-  --font-size-3xl: 2.25rem;
-  --font-size-4xl: 3.5rem;
-  --font-size-5xl: 4.5rem;
-  --font-size-display: 5.75rem;
-
-  --line-height-tight: 1.18;
-  --line-height-normal: 1.45;
-  --line-height-relaxed: 1.6;
-  --line-height-display: 1.05;
-
-  --letter-spacing-tight: -0.03em;
-  --letter-spacing-normal: 0.01em;
-
-  color-scheme: light;
-}
-
-.dark {
-  /* Colors — dark */
-  --background: var(--gray-900);
-  --foreground: var(--gray-100);
-  --muted: var(--gray-400);
-  --border: var(--gray-700);
-  --surface: var(--gray-800);
-
-  --primary: var(--primary-400);
-  --primary-foreground: #ffffff;
-  --accent: var(--accent-400);
-  --accent-foreground: #ffffff;
-
-  --inverse: var(--gray-900);
-  --inverse-foreground: var(--primary-50);
-
-  --success: var(--success-400);
-  --error: var(--error-400);
-  --warning: var(--warning-400);
-  --info: var(--info-400);
-
-  color-scheme: dark;
-}
-
-@theme inline {
-  /* Semantic colors */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-surface: var(--surface);
-
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
-  --color-success: var(--success);
-  --color-error: var(--error);
-  --color-warning: var(--warning);
-  --color-info: var(--info);
-
-  --color-inverse: var(--inverse);
-  --color-inverse-foreground: var(--inverse-foreground);
-
-  /* Fonts → font-sans, font-heading, font-mono */
-  --font-sans: var(--font-family-sans);
-  --font-heading: var(--font-family-heading);
-  --font-mono: var(--font-family-mono);
-
-  /* Font sizes → text-xs … text-display */
-  --text-xs: var(--font-size-xs);
-  --text-sm: var(--font-size-sm);
-  --text-base: var(--font-size-base);
-  --text-lg: var(--font-size-lg);
-  --text-xl: var(--font-size-xl);
-  --text-2xl: var(--font-size-2xl);
-  --text-3xl: var(--font-size-3xl);
-  --text-4xl: var(--font-size-4xl);
-  --text-5xl: var(--font-size-5xl);
-  --text-display: var(--font-size-display);
-
-  --text-xs--line-height: var(--line-height-normal);
-  --text-sm--line-height: var(--line-height-normal);
-  --text-base--line-height: var(--line-height-normal);
-  --text-lg--line-height: var(--line-height-normal);
-  --text-xl--line-height: var(--line-height-tight);
-  --text-2xl--line-height: var(--line-height-tight);
-  --text-3xl--line-height: var(--line-height-tight);
-  --text-4xl--line-height: var(--line-height-tight);
-  --text-5xl--line-height: var(--line-height-display);
-  --text-display--line-height: var(--line-height-display);
-
-  --tracking-tight: var(--letter-spacing-tight);
-  --tracking-normal: var(--letter-spacing-normal);
-}
-
 @layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
   body {
-    @apply bg-background text-muted font-sans text-base antialiased;
+    @apply overflow-hidden bg-background text-foreground font-sans text-base antialiased;
   }
 
   h1,
@@ -150,6 +31,6 @@
   h4,
   h5,
   h6 {
-    @apply font-heading text-foreground font-medium tracking-tight;
+    @apply font-heading text-inherit font-medium tracking-tight;
   }
 }

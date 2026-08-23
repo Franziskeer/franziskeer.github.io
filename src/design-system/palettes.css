@@ -2,7 +2,7 @@
  * Paletas personalizadas — añade aquí tus colores.
  *
  * 1. Copia un bloque de ejemplo y cambia el nombre de tu paleta
- * 2. Registra la paleta en palettes.ts
+ * 2. Añádela a `customPalettes` en DesignSystemShowcase.tsx (solo para el showcase)
  * 3. Usa bg-{nombre}-{tono} en tus componentes
  */
 
