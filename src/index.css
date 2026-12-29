@@ -23,6 +23,17 @@
 
   body {
     @apply overflow-hidden bg-background text-foreground font-sans text-base antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl leading-tight;
   }
 
   h1,

@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t('language.label')}
-      className="fixed top-6 right-6 z-30 flex gap-1 rounded-full border border-border bg-background/80 p-1 backdrop-blur-sm"
+      className="fixed top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))] z-30 flex gap-0.5 rounded-full border border-border bg-background/90 p-0.5 shadow-sm backdrop-blur-sm sm:top-6 sm:right-6 sm:gap-1 sm:p-1"
     >
       {supportedLanguages.map((language) => {
         const isActive = activeLanguage.startsWith(language)
@@ -32,7 +32,7 @@ export default function LanguageSwitcher() {
             aria-label={t('language.switchTo', {
               language: languageLabels[language],
             })}
-            className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`min-h-9 min-w-9 rounded-full px-2.5 text-xs font-medium transition-colors duration-300 sm:min-h-0 sm:min-w-0 sm:px-3 sm:py-1.5 ${
               isActive
                 ? 'bg-primary text-primary-foreground'
                 : 'text-muted hover:text-foreground'

@@ -11,7 +11,7 @@ export default function SnapSection({ id, className = '', children }: SnapSectio
     <section
       id={id}
       data-snap-section
-      className={`min-h-svh ${className}`}
+      className={`h-svh min-h-0 ${className}`}
     >
       {children}
     </section>

@@ -1,5 +1,5 @@
 /*
- * Paletas personalizadas — añade aquí tus colores.
+ * Paletas personalizadas - añade aquí tus colores.
  *
  * 1. Copia un bloque de ejemplo y cambia el nombre de tu paleta
  * 2. Añádela a `customPalettes` en DesignSystemShowcase.tsx (solo para el showcase)
@@ -7,7 +7,7 @@
  */
 
 :root {
-  /* primary — naranja */
+  /* primary - naranja */
   --primary-50: #fdf6ef;
   --primary-100: #f9ebdb;
   --primary-200: #f3d4b5;
@@ -19,7 +19,7 @@
   --primary-800: #883924;
   --primary-900: #6e3120;
 
-  /* accent — teal */
+  /* accent - teal */
   --accent-50: #f0fbfb;
   --accent-100: #d9f3f4;
   --accent-200: #b7e8ea;
@@ -31,7 +31,7 @@
   --accent-800: #295761;
   --accent-900: #274c56;
 
-  /* gray — neutros */
+  /* gray - neutros */
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
   --gray-200: #e5e7ea;

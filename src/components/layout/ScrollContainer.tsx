@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from 'react'
-import { useSmoothSnapScroll } from '../../hooks/useSmoothSnapScroll'
+import { usePortfolioScroll } from '../../hooks/usePortfolioScroll'
 
 type ScrollContainerProps = {
   children: ReactNode
@@ -7,12 +7,13 @@ type ScrollContainerProps = {
 
 export default function ScrollContainer({ children }: ScrollContainerProps) {
   const containerRef = useRef<HTMLElement>(null)
-  useSmoothSnapScroll(containerRef)
+  usePortfolioScroll(containerRef)
 
   return (
     <main
       ref={containerRef}
-      className="h-svh overflow-y-auto overscroll-y-contain outline-none"
+      tabIndex={0}
+      className="scrollbar-hidden h-svh overflow-y-auto overscroll-y-contain outline-none"
     >
       {children}
     </main>

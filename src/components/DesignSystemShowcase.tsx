@@ -41,9 +41,9 @@ const semanticTokens = [
 ] as const;
 
 const fontFamilies = [
-  ["font-sans", "Sora — cuerpo de texto"],
-  ["font-heading", "Brasika — títulos"],
-  ["font-mono", "Mono — código y etiquetas"],
+  ["font-sans", "Sora - cuerpo de texto"],
+  ["font-heading", "Brasika - títulos"],
+  ["font-mono", "Mono - código y etiquetas"],
 ] as const;
 
 const fontSizes = [

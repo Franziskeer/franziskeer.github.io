@@ -16,6 +16,6 @@ Read these files before changing styles or adding new UI.
 
 1. **Use semantic Tailwind classes** for colors: `bg-background`, `text-foreground`, `text-muted`, `border-border`, `bg-surface`, `bg-primary`, `text-primary-foreground`, `bg-accent`, `bg-inverse`, and status colors (`success`, `error`, `warning`, `info`). Avoid hardcoded hex/rgb values in components.
 2. **Use palette classes** for scale shades when needed: `bg-primary-500`, `text-gray-700`, etc. New palettes must be added in `palettes.css`; add them to `customPalettes` in `DesignSystemShowcase.tsx` if you want them in the showcase.
-3. **Typography:** body text uses `font-sans` (Sora); headings use `font-heading` (Brasika). Use the defined scale (`text-xs` … `text-display`) and `tracking-tight` for headings — do not invent custom font sizes.
+3. **Typography:** body text uses `font-sans` (Sora); headings use `font-heading` (Brasika). Use the defined scale (`text-xs` … `text-display`) and `tracking-tight` for headings - do not invent custom font sizes.
 4. **Icons:** use `iconoir-react`, consistent with the showcase.
 5. **Extend, don't bypass:** if the design needs a token that does not exist yet, add it to the design system first, then use it in components.

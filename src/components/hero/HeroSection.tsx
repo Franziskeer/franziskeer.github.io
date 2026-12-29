@@ -1,24 +1,23 @@
 import SnapSection from '../layout/SnapSection'
+import ScrollHint from '../layout/ScrollHint'
 import ContactCard from './ContactCard'
 import HeroIntro from './HeroIntro'
 import InkStains from './InkStains'
 
 export default function HeroSection() {
   return (
-    <SnapSection id="hero" className="relative bg-background">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <InkStains />
-      </div>
+    <SnapSection id="hero" className="relative overflow-hidden bg-background">
+      <InkStains />
 
-      <div className="relative z-10 mx-auto flex min-h-svh max-w-6xl items-center px-6 py-20 lg:px-10">
-        <div className="grid w-full grid-cols-1 items-center gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10">
-          <HeroIntro />
+      <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-around gap-6 px-5 pt-[calc(env(safe-area-inset-top)+3.25rem)] pb-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] sm:gap-8 sm:px-6 md:flex-row md:items-center md:justify-center md:gap-10 md:px-10 md:py-20">
+        <HeroIntro />
 
-          <div className="flex justify-center pt-8 lg:justify-end lg:pr-4 lg:pt-0">
-            <ContactCard />
-          </div>
+        <div className="relative z-10 flex shrink-0 justify-center md:flex-1 md:justify-end md:pr-2">
+          <ContactCard />
         </div>
       </div>
+
+      <ScrollHint />
     </SnapSection>
   )
 }

@@ -20,12 +20,12 @@
   --warning: var(--warning-500);
   --info: var(--info-500);
 
-  /* Typography — families */
+  /* Typography - families */
   --font-family-sans: "Sora", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-family-heading: "Brasika", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-family-mono: ui-monospace, Consolas, monospace;
 
-  /* Typography — scale */
+  /* Typography - scale */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1.125rem;

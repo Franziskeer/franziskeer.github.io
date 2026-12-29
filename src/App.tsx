@@ -1,26 +1,24 @@
-import { IconoirProvider } from 'iconoir-react'
-import DesignSystemShowcase from './components/DesignSystemShowcase'
-import {
-  HeroSection,
-  ScrollContainer,
-  TrayectoriaSection,
-} from './components'
-import LanguageSwitcher from './components/layout/LanguageSwitcher'
-import useDocumentLanguage from './hooks/useDocumentLanguage'
+import { IconoirProvider } from "iconoir-react";
+import CareerSection from "./components/career/CareerSection";
+import DesignSystemShowcase from "./components/DesignSystemShowcase";
+import HeroSection from "./components/hero/HeroSection";
+import LanguageSwitcher from "./components/layout/LanguageSwitcher";
+import ScrollContainer from "./components/layout/ScrollContainer";
+import useDocumentLanguage from "./hooks/useDocumentLanguage";
 
 function App() {
-  useDocumentLanguage()
+  useDocumentLanguage();
 
   return (
     <IconoirProvider iconProps={{ width: 18, height: 18, strokeWidth: 1.75 }}>
       <LanguageSwitcher />
       <ScrollContainer>
         <HeroSection />
-        <TrayectoriaSection />
+        <CareerSection />
       </ScrollContainer>
       <DesignSystemShowcase />
     </IconoirProvider>
-  )
+  );
 }
 
-export default App
+export default App;
