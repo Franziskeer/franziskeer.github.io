@@ -1,0 +1,207 @@
+/*
+ * Vocabulario de diseño. Nada de aquí pinta por sí solo: es el único mando
+ * del sitio. Cambiar el naranja, el trazo o la escala tipográfica se hace en
+ * este archivo y se propaga a todas las utilidades de Tailwind.
+ *
+ * `static` fuerza a emitir todas las variables, también las que solo consume
+ * el CSS de utilities.css y no una clase del marcado.
+ */
+
+@font-face {
+  font-family: "Brasika Display";
+  src:
+    local("Brasika Display"),
+    local("BrasikaDisplay"),
+    url("../assets/fonts/BrasikaDisplay.woff2") format("woff2"),
+    url("../assets/fonts/BrasikaDisplay.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme static {
+  /* Paleta. Se descarta la de Tailwind: aquí solo hay papel, tinta y naranja */
+  --color-*: initial;
+  --color-ink: #131927;
+  --color-ink-deep: #0c111d;
+  --color-paper: #f9ebdb;
+  --color-paper-light: #fdf6ef;
+  --color-paper-deep: #f1dcc4;
+  --color-orange: #d96c2c;
+  --color-orange-deep: #c1571b;
+
+  /* Trazo y forma */
+  --line: 3px;
+  --radius-card: 40px;
+  --radius-panel: 24px;
+
+  /*
+   * La escala de espaciado se mide en píxeles, no en rem: la raíz de la página
+   * son 14px y este diseño es de trazo duro, con márgenes y cajas pensados en
+   * píxeles. Así `px-26` son 26px, y las medidas que sí deben moverse con el
+   * cuerpo de letra -anchos de columna de texto- se escriben en rem a mano.
+   */
+  --spacing: 1px;
+
+  /*
+   * Medida de página. Los cortes se declaran abajo como breakpoints, así que
+   * el canalón estrecho se aplica con la variante `max-md:` y no con un
+   * @media suelto.
+   */
+  --wrap-max: 1120px;
+  --wrap-gutter: 48px;
+  --wrap-gutter-tight: 32px;
+  --header-offset: 6.5rem;
+  --scene-pad: clamp(30px, 9vw, 45px);
+
+  /*
+   * Tres cortes, los mismos del diseño original: 640px (móvil), 960px (el
+   * salto a una columna) y 1200px (el canto del pliego se tumba abajo).
+   */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 60rem;
+  --breakpoint-lg: 75rem;
+
+  --font-display: "Brasika Display", Georgia, "Times New Roman", serif;
+  --font-body: "Sora", system-ui, sans-serif;
+
+  /*
+   * Escala tipográfica. Todo en rem: la raíz de base.css es el único mando
+   * del cuerpo de letra de la página.
+   *
+   * Los pasos de texto son múltiplos limpios de la raíz y no llevan tramo
+   * fluido propio; ya se mueven con ella. Los de display sí, porque un
+   * titular tiene que ceder mucho antes que un párrafo cuando el viewport se
+   * estrecha: el vw manda en el tramo medio y los rem ponen los topes.
+   */
+  --text-*: initial;
+  --text-2xs: 0.8125rem;
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-icon: 1.5rem;
+  --text-display-xs: clamp(1.375rem, 2.4vw, 1.75rem);
+  --text-display-sm: clamp(1.5rem, 3vw, 2rem);
+  --text-display-md: clamp(1.75rem, 3.6vw, 2.5rem);
+  --text-display-lg: clamp(2.25rem, 5.6vw, 3.5rem);
+  --text-display-xl: clamp(2.75rem, 7vw, 4.5rem);
+
+  --tracking-caps: 0.12em;
+  --tracking-caps-wide: 0.14em;
+  --tracking-caps-tight: 0.06em;
+  --tracking-caps-soft: 0.04em;
+  --tracking-caps-thin: 0.02em;
+  --tracking-title: -0.01em;
+  --tracking-headline: -0.015em;
+
+  /*
+   * Sombra dura: el papel recortado y levantado sobre el fondo. Las variantes
+   * `-sm` son el mismo filo encogido para pantallas pequeñas.
+   */
+  --shadow-edge-paper: 6px 7px 0 rgb(19 25 39 / 10%);
+  --shadow-edge-paper-sm: 4px 5px 0 rgb(19 25 39 / 10%);
+  --shadow-edge-paper-lift: 10px 13px 0 rgb(19 25 39 / 16%);
+  --shadow-edge-dark: 6px 7px 0 rgb(0 0 0 / 42%);
+  --shadow-edge-dark-sm: 4px 5px 0 rgb(0 0 0 / 42%);
+  --shadow-edge-dark-lift: 10px 13px 0 rgb(0 0 0 / 52%);
+  --shadow-btn: 4px 5px 0 rgb(19 25 39 / 18%);
+  --shadow-btn-lift: 7px 9px 0 rgb(19 25 39 / 26%);
+  --shadow-btn-tap: 2px 2px 0 rgb(19 25 39 / 22%);
+  --shadow-chrome: 0 22px 34px -30px rgb(19 25 39 / 70%);
+
+  --ease-ink: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-ink-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Duraciones compartidas. Las de un solo gesto se quedan en su componente */
+  --dur-tint: 200ms;
+  --dur-nav: 220ms;
+  --dur-tap: 240ms;
+  --dur-hover: 260ms;
+  --dur-chrome: 320ms;
+  --dur-lift: 340ms;
+  --dur-tilt: 420ms;
+  --dur-enter: 700ms;
+  --step: 80ms;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+
+  /*
+   * Ralentí de rubber hose: se agacha para tomar impulso, salta, aterriza con
+   * peso y se asienta. Después se está quieto un buen rato. Lo que se aplasta
+   * a lo alto se ensancha a lo ancho, y al revés: conservar el volumen es lo
+   * que hace que parezca goma y no una imagen escalada.
+   *
+   * El salto sube como mucho 11 px y el relleno de la barra son 12, así que
+   * nunca se sale por arriba. Si cambias el tamaño del logo, revísalo.
+   */
+  --animate-hose-idle: hose-idle 9s var(--ease-ink) 2.5s infinite;
+  --animate-cel-in: cel-in 460ms var(--ease-ink-out) backwards;
+  --animate-star-pop: star-pop 420ms var(--ease-ink-out) backwards;
+
+  @keyframes hose-idle {
+    0% {
+      scale: 1 1;
+      translate: 0;
+      rotate: 0deg;
+      animation-timing-function: ease-in;
+    }
+
+    3% {
+      scale: 1.06 0.92;
+      translate: 0;
+      rotate: 0deg;
+      animation-timing-function: var(--ease-ink-out);
+    }
+
+    7% {
+      scale: 0.95 1.07;
+      translate: 0 -7%;
+      rotate: -2.5deg;
+      animation-timing-function: ease-in;
+    }
+
+    10% {
+      scale: 1.07 0.93;
+      translate: 0;
+      rotate: 1.5deg;
+      animation-timing-function: var(--ease-ink-out);
+    }
+
+    13% {
+      scale: 0.98 1.03;
+      translate: 0 -2%;
+      rotate: -0.5deg;
+      animation-timing-function: var(--ease-ink-out);
+    }
+
+    16% {
+      scale: 1.01 0.99;
+      translate: 0;
+      rotate: 0deg;
+    }
+
+    19%,
+    100% {
+      scale: 1 1;
+      translate: 0;
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes cel-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes star-pop {
+    from {
+      opacity: 0;
+      transform: rotate(var(--rot)) scale(0.5);
+    }
+  }
+}

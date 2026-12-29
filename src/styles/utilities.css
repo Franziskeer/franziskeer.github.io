@@ -1,0 +1,219 @@
+/*
+ * Utilidades propias: solo lo que una clase suelta de Tailwind no sabe decir.
+ *
+ * Son tres familias:
+ *   - medida y trazo de página (wrap, border-line)
+ *   - atmósfera de cada escena (fondos en capas, grano, halo)
+ *   - recetas de movimiento con varias duraciones a la vez
+ *
+ * Todo lo demás -color, espaciado, tipografía, gestos de una sola propiedad-
+ * se escribe con utilidades de Tailwind en el JSX.
+ */
+
+/* Medida de página. El canalón se estrecha por debajo de 960px */
+@utility wrap {
+  position: relative;
+  z-index: 1;
+  width: min(var(--wrap-max), 100% - var(--wrap-gutter));
+  margin-inline: auto;
+
+  @media (width < 60rem) {
+    width: min(var(--wrap-max), 100% - var(--wrap-gutter-tight));
+  }
+}
+
+/* Trazo de tinta: el grosor sale del tema, así que se cambia en un sitio */
+@utility border-line {
+  border-width: var(--line);
+}
+
+@utility border-t-line {
+  border-top-width: var(--line);
+}
+
+@utility border-b-line {
+  border-bottom-width: var(--line);
+}
+
+/*
+ * Entrada de tinta: llega una vez.
+ *
+ * El atajo `transition` sustituye la lista entera, así que quien además tenga
+ * gesto propio compone con --reveal-in en lugar de declarar su transición
+ * aparte. No hereda: un descendiente que no entra en escena recibe el 0s de
+ * reserva.
+ */
+@utility reveal {
+  --reveal-in: var(--dur-enter) var(--ease-ink-out)
+    calc(var(--i, 0) * var(--step));
+
+  transition:
+    opacity var(--reveal-in),
+    transform var(--reveal-in);
+}
+
+/*
+ * Sin JS el contenido no puede quedarse esperando una entrada que no llegará,
+ * así que solo se esconde cuando el documento se ha marcado como vivo.
+ */
+@layer base {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/*
+ * Superficie de papel en movimiento: entra en escena y además se levanta bajo
+ * el puntero, con duraciones distintas para cada cosa. El gesto usa
+ * `translate` y `scale` sueltos -que es lo que generan las utilidades de
+ * Tailwind- para no pelearse con el `transform` de la entrada.
+ */
+@utility transition-surface {
+  transition:
+    opacity var(--reveal-in, 0s),
+    transform var(--reveal-in, 0s),
+    translate var(--surface-dur, var(--dur-lift)) var(--ease-ink),
+    scale var(--surface-dur, var(--dur-lift)) var(--ease-ink),
+    box-shadow var(--surface-dur, var(--dur-lift)) var(--ease-ink);
+}
+
+/*
+ * El retrato entra en escena y además se endereza bajo el puntero: mismo
+ * problema que la superficie, con `rotate` en lugar de `scale`.
+ */
+@utility transition-tilt {
+  transition:
+    opacity var(--reveal-in, 0s),
+    transform var(--reveal-in, 0s),
+    box-shadow var(--dur-tilt) var(--ease-ink),
+    rotate var(--dur-tilt) var(--ease-ink),
+    translate var(--dur-tilt) var(--ease-ink);
+}
+
+/* Intro: papel iluminado por la derecha */
+@utility bg-scene-intro {
+  background:
+    radial-gradient(
+      110% 80% at 86% 6%,
+      --alpha(var(--color-orange) / 22%),
+      transparent 58%
+    ),
+    radial-gradient(80% 60% at 4% 0%, var(--color-paper-light), transparent 62%),
+    linear-gradient(180deg, var(--color-paper) 38%, var(--color-paper-deep) 100%);
+}
+
+/* Halo cálido detrás del retrato: luz, no forma */
+@utility bg-halo-orange {
+  background: radial-gradient(
+    circle,
+    --alpha(var(--color-orange) / 30%),
+    transparent 62%
+  );
+}
+
+/* Trayectoria: celuloide negro */
+@utility bg-scene-path {
+  background:
+    radial-gradient(
+      70% 55% at 50% -8%,
+      --alpha(var(--color-orange) / 16%),
+      transparent 68%
+    ),
+    radial-gradient(
+      55% 45% at 100% 104%,
+      --alpha(var(--color-orange) / 10%),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-deep) 100%);
+}
+
+/* Trabajo: cels sobre papel claro */
+@utility bg-scene-work {
+  background:
+    radial-gradient(
+      65% 50% at 100% 0%,
+      --alpha(var(--color-orange) / 12%),
+      transparent 62%
+    ),
+    radial-gradient(55% 55% at 0% 100%, var(--color-paper-deep), transparent 66%),
+    var(--color-paper-light);
+}
+
+/* El primer cel lleva una luz naranja que se apaga a media altura */
+@utility bg-cel-lead {
+  background:
+    linear-gradient(
+      160deg,
+      --alpha(var(--color-orange) / 14%),
+      transparent 48%
+    ),
+    var(--color-paper);
+}
+
+/* Habilidades: pliego naranja */
+@utility bg-scene-skills {
+  background:
+    radial-gradient(
+      75% 65% at 12% -6%,
+      --alpha(var(--color-paper-light) / 30%),
+      transparent 60%
+    ),
+    linear-gradient(155deg, var(--color-orange) 0%, var(--color-orange-deep) 100%);
+}
+
+/* Trama de puntos: cobertura de tinta, se apaga hacia abajo */
+@utility bg-screen-dots {
+  background-image: radial-gradient(
+    --alpha(var(--color-ink) / 40%) 1.1px,
+    transparent 1.2px
+  );
+  background-size: 15px 15px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+}
+
+/* Fuera de esto: el dorso del pliego, sin tinta de color */
+@utility bg-scene-off {
+  background:
+    radial-gradient(
+      70% 60% at 8% 0%,
+      --alpha(var(--color-paper-light) / 70%),
+      transparent 62%
+    ),
+    var(--color-paper-deep);
+}
+
+/*
+ * Estrella rubber-hose. Entra girada y desfasada, como una pegatina puesta a
+ * mano: --s es su puesto en la fila y --i el de la habilidad en la lista.
+ */
+@utility skill-star {
+  --rot: -5deg;
+
+  transform: rotate(var(--rot));
+  animation: var(--animate-star-pop);
+  animation-delay: calc(var(--i, 0) * 40ms + var(--s, 0) * 55ms + 140ms);
+  transition: transform var(--dur-hover) var(--ease-ink);
+  transition-delay: calc(var(--s, 0) * 45ms);
+
+  &:nth-child(even) {
+    --rot: 7deg;
+  }
+}
+
+/* Solo las encendidas se despegan cuando el puntero pasa por la fila */
+@utility skill-star-lift {
+  transform: rotate(calc(var(--rot) * -1.4)) scale(1.14);
+}

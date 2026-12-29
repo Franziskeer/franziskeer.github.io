@@ -1,0 +1,75 @@
+/*
+ * Elementos desnudos. Sin componentes: lo que no se puede poner como clase en
+ * el marcado porque no hay marcado donde ponerlo.
+ */
+
+@layer base {
+  /*
+   * La raíz es el mando del cuerpo de letra: todo lo demás va en rem y cuelga
+   * de aquí. Los cortes de @media sí van en px porque una media query mide
+   * contra el tamaño inicial del navegador, no contra esta raíz.
+   */
+  html {
+    font-size: 14px;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-offset);
+  }
+
+  body {
+    min-height: 100svh;
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.5;
+  }
+
+  /* Grano de papel: presente, nunca protagonista */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 180px 180px;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-paper-light);
+  }
+
+  :focus-visible {
+    outline: var(--line) solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /*
+   * Política de movimiento: apagar, no animar. La variante `hover:` de
+   * Tailwind ya se limita a punteros de verdad, así que el dedo no dispara
+   * ningún gesto al tocar y no hace falta anularlo aquí.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}

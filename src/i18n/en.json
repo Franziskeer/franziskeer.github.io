@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Francisco Piñero Alpañés",
+    "description": "Francisco Piñero Alpañés, software engineer. I build tools to fit when the ones out there don't: internal software, carefully designed interfaces, AI models kept underneath."
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "brand": {
+    "short": "Francisco Piñero Alpañés",
+    "full": "Francisco Piñero Alpañés"
+  },
+  "nav": {
+    "label": "Sections",
+    "intro": "Start",
+    "trajectory": "Experience",
+    "work": "Work",
+    "skills": "Skills",
+    "off": "Off the clock",
+    "cta": "Email me"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "identity": {
+    "kicker": "Software engineer",
+    "headline": "When a tool doesn't fit, I build it",
+    "lead": "It happens at home and it has happened at every job I've had: the tool that exists almost fits, but not quite, so I end up building the one that's missing. Most of them are internal tools hardly anyone sees from the outside, which is why I care so much about how they feel to use. Lately a lot of them have an AI model underneath doing the heavy analysis, without the screen having to make a fuss about it."
+  },
+  "trajectory": {
+    "title": "Experience",
+    "lead": "I started at a small consultancy in Villena and I've spent the last few years in a digital transformation team. The problems got bigger and the tools changed along the way, but the job is much the same: work out how someone actually works, and give them something that helps.",
+    "consultora": {
+      "year": "2019-2023",
+      "place": "Villena",
+      "heading": "Posiziona TI · web development",
+      "body": [
+        "I joined while I was still studying and stayed four years. It was a small consultancy, so everything came through my hands: management apps in Laravel and Vue, PrestaShop and WordPress stores, admin panels, whatever database the job needed, and deployment with Docker. When there are only a few of you, no part of a project is somebody else's problem, and that's where I got used to looking at the whole thing instead of just my slice.",
+        "Alongside it I finished my Computer Engineering degree at the University of Alicante, specialising in Software Engineering, with Coffizine as my final project."
+      ]
+    },
+    "transformacion": {
+      "year": "2023-2026",
+      "place": "Remote",
+      "heading": "Grupo Necomplus (ASEE) · digital transformation",
+      "body": [
+        "I joined the digital transformation team. The job was to look at how the company's teams actually worked day to day and bring them solutions built on generative AI: conversational assistance, process automation, image analysis.",
+        "Most of the time didn't go on the model, but on everything around it: the internal tools, the corporate frontends, the integration with APIs that were already in place, and deploying to Azure. It's also where I started working with agentic AI and spec-driven development.",
+        "The role was remote; in 2025 I moved from Villena to Alicante."
+      ]
+    },
+    "ahora": {
+      "year": "Now",
+      "place": "Looking for a team",
+      "heading": "The same work, with a team to learn from",
+      "body": [
+        "I'm after something similar, but weighted towards interface and user experience, which is the part I enjoy most, and with room to try new technology rather than only apply it. I'd like to join a team that's already up and running and technically solid, with people to learn from and to argue decisions with.",
+        "What interests me most is the kind of work where a model does the heavy analysis underneath and the person using the tool simply notices it takes work off their hands.",
+        "Remote works well for me. Hybrid if the team is in Alicante."
+      ]
+    }
+  },
+  "work": {
+    "title": "What I've built",
+    "lead": "Almost all of this is internal company work, so it comes without names or numbers. For each one: what was there before, what I did, and what changed for the people using it.",
+    "gastos": {
+      "title": "An expenses app built for two people",
+      "body": "My partner and I don't split expenses down the middle, we split them in proportion to what each of us puts in. The apps we tried either didn't allow for that or made us fix every entry by hand, so I built ours in React Native. It has exactly what our case needs: who paid for what, what each of us owes, and where the month stands. Nothing in it we don't use.",
+      "craft": "React Native. We use it every month."
+    },
+    "ai": {
+      "title": "Conversational assistance over the company's own documentation",
+      "body": "Operations teams had their information spread across tickets, wikis and email, so every question ended in a manual search or a tap on a colleague's shoulder. I built assistance that answers from their own documentation, inside the tool they were already working in, so looking something up doesn't mean leaving what you're doing.",
+      "craft": "I designed the interface and built what sits behind it."
+    },
+    "vision": {
+      "title": "Automatic checking of photo evidence",
+      "body": "Some processes require photos as proof, and someone had to review them afterwards, batch after batch, to throw out the ones that were no good. I put a vision service at the moment of capture instead: you find out there and then whether the photo works and, if it doesn't, why. Manual review is left for whatever the system flags.",
+      "craft": "The model works underneath; nothing on screen announces that there's AI involved."
+    },
+    "queues": {
+      "title": "Work queues that arrive with a suggestion",
+      "body": "Operations faced lists that never got any shorter, deciding case by case. The interface applies the business rules, resolves the grey areas with assisted judgment, and presents each case with an action already proposed, so people confirm or correct instead of starting from scratch.",
+      "craft": "The time goes on the doubtful cases, which is where it's worth spending."
+    },
+    "delivery": {
+      "title": "A shared way of shipping internal products",
+      "body": "Every internal tool started from scratch and to its own criteria, so two products from the same team had nothing in common. I set up a template and a procedure that runs from the spec to the cloud deployment, with the same interface standards for all of them.",
+      "craft": "Less time to a first version, and products that resemble each other."
+    },
+    "coffizine": {
+      "kicker": "Final degree project",
+      "title": "Coffizine",
+      "body": "A tool for generating web forms alongside the person who is going to use them, rather than handing them over finished. It came out of the Software Engineering track at the University of Alicante. Looking back, it was about the same thing as everything else: fit the tool to the case, not the case to the tool."
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "lead": "User experience is the part of the job I enjoy most, and graphic design interests me in its own right. But a tool doesn't end at the screen, so the rest of the time goes on integration, the database and the deploy.",
+    "level": "{level} of {max}",
+    "filter": {
+      "label": "Filter technologies",
+      "featured": "Featured"
+    },
+    "groups": {
+      "interface": "UI/UX",
+      "system": "System",
+      "cloud": "Cloud",
+      "data": "Data",
+      "ai": "AI"
+    }
+  },
+  "off": {
+    "title": "Off the clock",
+    "body": "I play video games and board games. I get out into the countryside whenever I can. And I've got a bad case of the maker bug: if a thing can be built at home, I usually end up having a go, which is more or less what happens to me with software."
+  },
+  "contact": {
+    "title": "Contact",
+    "location": "Alicante, Spain"
+  },
+  "footer": {
+    "copy": "©"
+  }
+}

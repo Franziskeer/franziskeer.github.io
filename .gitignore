@@ -1,4 +1,6 @@
 docs/
 node_modules/
+dist/
+dist-server/
 tools/vectorize/out/
 tools/vectorize/source.png

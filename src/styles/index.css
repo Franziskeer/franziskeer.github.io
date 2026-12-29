@@ -1,0 +1,17 @@
+/*
+ * Portfolio - Francisco Piñero Alpañés
+ *
+ * Este archivo no pinta nada: monta las piezas y declara el orden.
+ *
+ *   theme       el vocabulario: color, tipografía, trazo, tiempos
+ *   base        elementos desnudos y políticas de movimiento
+ *   utilities   lo que una clase suelta de Tailwind no sabe decir
+ *
+ * El resto del estilo vive en las clases de cada componente.
+ */
+
+@import "tailwindcss";
+
+@import "./theme.css";
+@import "./base.css";
+@import "./utilities.css";

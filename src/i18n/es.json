@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "Francisco Piñero Alpañés",
+    "description": "Francisco Piñero Alpañés, software engineer. Construyo herramientas a medida cuando las que hay no encajan: internas, con la interfaz cuidada y los modelos de IA por debajo."
+  },
+  "a11y": {
+    "skip": "Saltar al contenido"
+  },
+  "brand": {
+    "short": "Francisco Piñero Alpañés",
+    "full": "Francisco Piñero Alpañés"
+  },
+  "nav": {
+    "label": "Secciones",
+    "intro": "Inicio",
+    "trajectory": "Trayectoria",
+    "work": "Trabajo",
+    "skills": "Habilidades",
+    "off": "Fuera de esto",
+    "cta": "Escríbeme"
+  },
+  "lang": {
+    "label": "Idioma"
+  },
+  "identity": {
+    "kicker": "Software engineer",
+    "headline": "Cuando una herramienta no me encaja, la construyo",
+    "lead": "Me pasa en casa y me ha pasado en todos los sitios donde he trabajado: la herramienta que hay casi encaja, pero no del todo, y acabo haciendo la que falta. Casi siempre son herramientas internas que usa poca gente, y por eso me importa tanto cómo se usan. Últimamente muchas llevan un modelo de IA por dentro haciendo el análisis pesado, sin que la pantalla tenga que anunciarlo."
+  },
+  "trajectory": {
+    "title": "Trayectoria",
+    "lead": "Empecé en una consultora pequeña de Villena y los últimos años los he pasado en un departamento de transformación digital. Por el camino cambió el tamaño de los problemas y cambiaron las herramientas, pero el trabajo se parece bastante: entender cómo trabaja alguien y darle algo que le sirva.",
+    "consultora": {
+      "year": "2019-2023",
+      "place": "Villena",
+      "heading": "Posiziona TI · desarrollo web",
+      "body": [
+        "Entré mientras estudiaba y me quedé cuatro años. Era una consultora pequeña, así que pasaba por todo: aplicaciones de gestión con Laravel y Vue, tiendas en PrestaShop y WordPress, paneles de administración, las bases de datos que hicieran falta y el despliegue con Docker. Cuando sois pocos no hay una parte del proyecto que no te toque, y ahí me acostumbré a mirar un encargo entero en lugar de solo mi trozo.",
+        "En paralelo terminé Ingeniería Informática en la Universidad de Alicante, en la especialidad de Ingeniería del Software, con Coffizine como trabajo de fin de grado."
+      ]
+    },
+    "transformacion": {
+      "year": "2023-2026",
+      "place": "Remoto",
+      "heading": "Grupo Necomplus (ASEE) · transformación digital",
+      "body": [
+        "Entré en el departamento de transformación digital. El trabajo era mirar cómo funcionaban por dentro los equipos de la empresa y llevar hasta ellos soluciones basadas en IA generativa: asistencia conversacional, automatización de procesos, análisis de imágenes.",
+        "Buena parte del tiempo no se iba en el modelo, sino en todo lo demás: las herramientas internas, los frontends corporativos, la integración con las APIs que ya existían y el despliegue en Azure. También fue donde empecé a trabajar con IA agéntica y con desarrollo dirigido por especificación.",
+        "El puesto era en remoto; en 2025 me mudé de Villena a Alicante."
+      ]
+    },
+    "ahora": {
+      "year": "Ahora",
+      "place": "Buscando equipo",
+      "heading": "Lo mismo, en un equipo del que aprender",
+      "body": [
+        "Busco un sitio parecido, pero con más peso en la interfaz y la experiencia de usuario, que es la parte que más me motiva, y con margen para probar tecnologías nuevas en lugar de solo aplicarlas. Me interesa entrar en un equipo ya montado y con buena base técnica, donde haya gente de la que aprender y con quien discutir decisiones.",
+        "Me interesa sobre todo el trabajo donde el análisis pesado lo hace un modelo por debajo y quien usa la herramienta solo nota que le quita trabajo de encima.",
+        "Trabajo bien en remoto. Si el equipo está en Alicante, híbrido."
+      ]
+    }
+  },
+  "work": {
+    "title": "Lo que he construido",
+    "lead": "Casi todo lo que sigue es trabajo interno de una empresa, así que va sin nombres ni cifras. En cada caso cuento qué había antes, qué hice y en qué cambió el día a día de quien lo usaba.",
+    "gastos": {
+      "title": "Una app de gastos hecha para dos personas",
+      "body": "Mi pareja y yo no repartimos los gastos a la mitad, sino en proporción a lo que aporta cada uno. Las aplicaciones que probamos o no lo contemplaban o te obligaban a ir corrigiendo cada apunte a mano, así que me hice la nuestra en React Native. Tiene lo justo para nuestro caso: quién ha pagado qué, cuánto le corresponde a cada uno y cómo va el saldo del mes. Ninguna opción que no usemos.",
+      "craft": "React Native. La usamos cada mes."
+    },
+    "ai": {
+      "title": "Asistencia conversacional sobre la documentación de la empresa",
+      "body": "Los equipos de operaciones tenían la información repartida entre tickets, wikis y correo, y cada duda acababa en una búsqueda a mano o en preguntarle al compañero de al lado. Construí una asistencia que responde sobre su propia documentación, metida en la herramienta donde ya estaban trabajando, para que resolver una duda no obligue a salirse de lo que estás haciendo.",
+      "craft": "Diseñé la interfaz y construí lo que hay por debajo."
+    },
+    "vision": {
+      "title": "Validación automática de evidencias fotográficas",
+      "body": "Hay procesos que exigen aportar fotos como prueba, y alguien tenía que revisarlas después, lote tras lote, para descartar las que no servían. Integré un servicio de visión en el propio momento de la captura: la persona sabe ahí mismo si la foto vale y, si no vale, por qué. La revisión manual se queda para lo que el sistema marca.",
+      "craft": "El modelo trabaja por debajo; en pantalla no hay nada que anuncie que hay IA."
+    },
+    "queues": {
+      "title": "Colas de trabajo que llegan con una propuesta",
+      "body": "Operaciones se enfrentaba a listados que no bajaban nunca y había que ir decidiendo caso por caso. La interfaz aplica las reglas de negocio, resuelve con criterio asistido lo que queda en zona gris y presenta cada caso con una acción ya propuesta, de manera que la persona confirma o corrige en vez de empezar de cero.",
+      "craft": "El tiempo se va en los casos dudosos, que es donde hace falta."
+    },
+    "delivery": {
+      "title": "Una manera común de sacar los productos internos",
+      "body": "Cada herramienta interna se empezaba de cero y con criterios distintos, así que dos productos del mismo equipo no se parecían en nada. Dejé montada una plantilla y un procedimiento que va de la especificación al despliegue en cloud, con los mismos criterios de interfaz para todos.",
+      "craft": "Menos tiempo hasta la primera versión, y productos que se parecen entre sí."
+    },
+    "coffizine": {
+      "kicker": "Trabajo de fin de grado",
+      "title": "Coffizine",
+      "body": "Una herramienta para generar formularios web junto a la persona que va a usarlos, en lugar de entregárselos cerrados. Salió de la especialidad de Ingeniería del Software en la Universidad de Alicante. Visto ahora, iba de lo mismo que todo lo demás: ajustar la herramienta al caso concreto y no al revés."
+    }
+  },
+  "skills": {
+    "title": "Habilidades",
+    "lead": "La experiencia de usuario es la parte del oficio que más me motiva, y el diseño gráfico me interesa también por su cuenta. Pero una herramienta no se acaba en la pantalla, así que el resto del tiempo se va en la integración, en la base de datos y en el despliegue.",
+    "level": "{level} de {max}",
+    "filter": {
+      "label": "Filtrar tecnologías",
+      "featured": "Destacadas"
+    },
+    "groups": {
+      "interface": "UI/UX",
+      "system": "Sistema",
+      "cloud": "Cloud",
+      "data": "Datos",
+      "ai": "IA"
+    }
+  },
+  "off": {
+    "title": "Fuera de esto",
+    "body": "Juego a videojuegos y a juegos de mesa. Salgo al campo siempre que puedo. Y tengo el gusanillo maker bastante metido: si una cosa se puede hacer en casa, normalmente acabo intentándolo, que es más o menos lo que me pasa con el software."
+  },
+  "contact": {
+    "title": "Contacto",
+    "location": "Alicante, España"
+  },
+  "footer": {
+    "copy": "©"
+  }
+}
